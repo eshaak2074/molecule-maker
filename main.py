@@ -6,6 +6,8 @@ from lewis_structures import *
 from three_d_structures import *
 from dataclasses import dataclass
 
+set_website_style("latex")
+
 set_website_title("Molecule Maker")
 set_site_information(
     author="Ella Shaak",
@@ -338,6 +340,25 @@ def show_history (state: State, show_structures: bool) -> Page:
             return_page.append(structure)
         return_page.append(Button("Return Home", "index"))
         return Page(state, return_page)
+
+@route
+def clear_history(state: State) -> Page:
+    """
+    This route takes in the state of the element and assigns the state to have
+    no history. A Page is return describing that the history has been cleared
+    with a button to return home.
+    
+    Args:
+        state: the current state of the website as State
+        
+    Returns:
+        The Page describing that the history of molecules has been cleared
+    """
+    state.history = []
+    return Page(state, [
+            Header("You Have Cleared Your History!"),
+            Button("Return Home", "index")
+            ])
 
 @route
 def determine_valid_nonmetal(state: State, element: str) -> Page:
