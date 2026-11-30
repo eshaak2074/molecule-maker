@@ -290,7 +290,7 @@ def index(state: State) -> Page:
             ])
     
 @route
-def show_history (state: State, show_structures: bool) -> Page:
+def show_history(state: State, show_structures: bool) -> Page:
     """
     This route shows the history of the molecules you have created. This can only
     be acessed when a molecule has been apended to the history. The page shows the
@@ -315,12 +315,14 @@ def show_history (state: State, show_structures: bool) -> Page:
             return Page(state, [
                     Header("You have made " + str(total) + " molecule"),
                     molecules + "\n",
+                    Button("Clear History", "clear_history"),
                     Button("Return Home", "index")
                 ]) 
         else:
             return Page(state, [
                 Header("You have made " + str(total) + " molecules"),
                 molecules + "\n",
+                Button("Clear History", "clear_history"),
                 Button("Return Home", "index")
                 ])
     else:
@@ -338,6 +340,7 @@ def show_history (state: State, show_structures: bool) -> Page:
             return_page.append(Header("You have made " + str(total) + " molecules"))
         for structure in structures:
             return_page.append(structure)
+        return_page.append(Button("Clear History", "clear_history"))
         return_page.append(Button("Return Home", "index"))
         return Page(state, return_page)
 
