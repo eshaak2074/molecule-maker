@@ -13,7 +13,7 @@ set_site_information(
     author="Ella Shaak",
     description="Learning model to create chemical molecules",
     sources="",
-    planning=["design.pdf", "brainstorming.pdf"],
+    planning=["design.pdf", "brainstorming.pdf", "feedback.pdf", "update.pdf"],
     links=[]
 )
 hide_debug_information()
