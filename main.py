@@ -14,7 +14,7 @@ set_site_information(
     description="Learning model to create chemical molecules",
     sources="",
     planning=["design.pdf", "brainstorming.pdf", "feedback.pdf", "update.pdf"],
-    links=[]
+    links=["https://drive.google.com/file/d/1dMuRtu6DUaZmlJjv7whvNyvxxDnhDgbl/view?usp=sharing"]
 )
 hide_debug_information()
 
